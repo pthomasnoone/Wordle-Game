@@ -23,15 +23,33 @@ def player_guess():
 # Converts the guess into colored symbols
 def check_guess(guess, answer):
     updated_icons = ""
+    final_icons = ""
+    answer_letter_list = list(answer)
+
     for num in range(5):
-        if list(guess)[num] in list(answer):
-            if list(guess)[num] == list(answer)[num]:
+        if list(guess)[num] in answer_letter_list:
+            if list(guess)[num] == answer_letter_list[num]:
                 updated_icons += green_icon
+                # Replaces the green letter from the list that contains the letters in the answer with a green icon
+                answer_letter_list[num] = green_icon
+            # Possible yellow or gray, adds the letter to the icon string
             else:
-                updated_icons += yellow_icon
+                updated_icons += list(guess)[num]
         else:
             updated_icons += gray_icon
-    return updated_icons
+    for char in updated_icons:
+        # Finds the characters in the icon string that are either yellow or gray
+        if char in letters:
+            # If the guessed letter is still in the answer list of letters, adds yellow icon, removes from list
+            if char in answer_letter_list:
+                answer_letter_list.remove(char)
+                final_icons += yellow_icon
+            # If the guessed letter is not in the answer list of letters, adds a gray icon
+            else:
+                final_icons += gray_icon
+        else:
+            final_icons += char
+    return final_icons
 
 continue_playing = True
 
